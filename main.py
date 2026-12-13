@@ -9,9 +9,13 @@ if DOWNLOAD_PATH is None or DOWNLOAD_PATH == "":
     print("Missing BLOBS_DIR suka")
     exit(1)
 
+CHROME_COOKIES_FILE = os.environ.get("CHROME_COOKIES_FILE")
+if CHROME_COOKIES_FILE is None or CHROME_COOKIES_FILE == "":
+    print("Missing CHROME_COOKIES_FILE suka")
+    exit(1)
+
 MUZIKKX_DIR = f"{DOWNLOAD_PATH}/muzikkx"
 PIX_DIR = f"{DOWNLOAD_PATH}/pix"
-CHROME_DATA = os.environ.get("CHROME_DATA")
 
 YT_ERROR = {
     0: "none",
@@ -24,7 +28,7 @@ YT_ERROR = {
 def download_yt_song(id: str, audio_format: str = "mp3") -> int:
     try:
         ytdl = YoutubeDL({
-            "cookiesfrombrowser": ("chrome", CHROME_DATA),
+            "cookies": CHROME_COOKIES_FILE,
             "remote_components": ["ejs:npm"],
             "js_runtimes": {"node": {}},
             "format": "bestaudio/best",
