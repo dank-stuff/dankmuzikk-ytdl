@@ -20,7 +20,7 @@ Use [mbaraa/dankmuzikk-ytdl:latest](https://hub.docker.com/repository/docker/mba
 1. Clone the repo.
 
 ```bash
-git clone https://github.com/dank-stuff/dankmuzikk-ytdl
+git clone https://codeberg.org/dankstuff/dankmuzikk-ytdl
 ```
 
 2. Create the docker environment file
